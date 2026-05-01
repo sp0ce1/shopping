@@ -63,35 +63,24 @@
 
 // promise -------------------------------- 
 
-function division (a, b) { 
-    return new Promise((resolve, reject) => {
+async function division (a, b) { 
         if (b === 0) { 
-            reject("not devided by zero");
+            throw new Error("not devided by zero");
     } else {
-        setInterval(function() {
-            resolve( a % b);
-        }, 5000);
+            return( a % b);
         } 
-    })
+    }
+
+async function run() {
+
+    let result = await division(10,3);
+    console.log("result one:", result);
+
+    result = await division(10,4);
+    console.log("result two:", result);
+
+    result = await division(20,7);
+    console.log("result three:", result);
+    
 }
-
- division(10,3).then(data => {
-    console.log("Result:", data);
-    console.log("......")
-
-    division(10, 4).then(data => {
-        console.log("Result:", data);
-        console.log("......")
-
-        division(20,7).then(data => {
-            console.log("Result:", data);
-            console.log("......")
-         }).catch(err => {
-            console.log("Error division:", err);
-         });
-     }).catch(err => {
-        console.log("Error division:", err);
-     });
- }).catch(err => {
-    console.log("Error division:", err);
- });
+run();
